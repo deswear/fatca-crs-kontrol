@@ -2,7 +2,7 @@
 
 Bu tablo, araçtaki her kuralın dayandığı paragrafı gösterir. Araç bir ön kontroldür. Raporlama, belgesiz hesap ve müşteriye yazma kararı kurumun uyum yöneticisinindir.
 
-Dayanak metin **2017 OECD CRS** (2. baskı) ve **Türkiye–ABD Model 1 IGA Ek I**'dir. CRS'in sonraki ("CRS 2.0") değişiklikleri bu sürüme işlenmedi. GİB rehberi ve GİB FATCA SSS PDF'leri bu çalışmada açılamadı; bağlantıları README'de duruyor, madde numarası oradan doğrulanmadı.
+Dayanak metin **2017 OECD CRS** (2. baskı) ve **Türkiye–ABD Model 1 IGA Ek I**'dir. GİB rehberi ve GİB FATCA SSS PDF'leri bu çalışmada açılamadı; bağlantıları README'de duruyor, madde numarası oradan doğrulanmadı.
 
 Katalog kuralları F01–F11 ve C01–C20'dır. Altlarındaki satırlar, formda karşılığı olup katalogda olmayan ek kontrollerdir.
 
@@ -71,7 +71,7 @@ Katalog kuralları F01–F11 ve C01–C20'dır. Altlarındaki satırlar, formda 
 
 Dokuz ülkede biçim, OECD TIN formundaki yapı ve kamuya açık kontrol hanesidir: TR (11 hane TCKN veya 10 hane VKN), US, DE, NL, GB, FR, AZ, RU, UA. Ayrıntı ve güvence düzeyi katalog notundaki gibidir. Sağlama, numaranın o kişiye ait olduğunu göstermez.
 
-Bu dokuz ülke dışında, `lib/tin-rules.js` içindeki 142 ülke tablosu (vkn-tin-checker) varsa o uygulanır. Tabloda da yoksa yalnızca 4–20 harf/rakam bakılır. `data/tin-formats.json` içindeki ABD kalıbı 000 ve 666 alanını geçirir; motor onu kullanmaz, yukarıdaki ABD kuralı geçerlidir.
+Bu dokuz ülke dışında, `lib/tin-rules.js` içindeki 142 ülke tablosu (vkn-tin-checker) varsa o uygulanır. Tabloda da yoksa yalnızca 4–20 harf/rakam bakılır.
 
 Türkiye tabloda yoktur. TCKN ve VKN motorun içindedir. Gerçek kişide hem 11 hane TCKN hem 10 hane VKN kabul edilir; OECD Türkiye formunda ulusal kimlik numarası TIN yerine geçebilir. Kurum yalnız TCKN istiyorsa bunu prosedürüne yazmalıdır.
 
@@ -110,12 +110,9 @@ Araçtaki liste, OECD sayfasına gömülü geniş tablodur. Bazı ikincil kaynak
 - 30.06.2014 tarihli FATCA bakiyesi ayrı alan değildir. Yıl sonu bakiye onun yerine konmaz. Bu yüzden 50.000 USD istisnası kendiliğinden işletilmez.
 - Ürün türü (mevduat, saklama, nakdi değer sigortası, anüite) sorulmaz. IGA Ek I II.A.2 (sigorta/anüite 250.000 USD), II.A.4 (mevduat 50.000 USD) ve III.A.1 (yeni mevduat 50.000 USD) uygulanmaz.
 - İlişkili hesapların toplamı ve müşterek hesapta bakiyenin tamamının her ortağa yazılması yapılmaz (IGA Ek I VI.C).
-- Döviz kuru tutulmaz. USD dışı bakiyede eşik sayısı hesaplanmaz.
 - Belgenin sahteliği, TIN'in vergi dairesinde kayıtlı olması, CLN metninin okunması.
-- Tüzel kişide Aktif/Pasif NFE, GIIN ve kontrol eden kişinin tek tek ABD göstergesi. E01 yalnızca kapsam dışını söyler.
 - Çocuk ve vasi hesabı.
 - ABD dışı bir ülkeye düzenli talimat veya o ülkede vekil, ayrı CRS göstergesi olarak taranmaz. Telefonda ve adreste CRS tarafı C03, C04 ve C06 ile sınırlıdır. ABD talimatı ve vekil ülkesi sorulur.
-- Cure için 90 günlük süre sayacı.
 - Python TINChecker köprüsü. Aynı iş, ek program kurmadan bu motorda yapılır.
 
-Eski ekrandaki C1–C7 ve F1–F9 numaraları bu tabloyla değiştirildi. TIN eksikliği C08, adres çelişkisi C03, ABD doğum yeri F02 oldu. Tek motor `lib/engine.js` dosyasındadır.
+Eski ekrandaki C1–C7 ve F1–F9 numaraları bu tabloyla değiştirildi. TIN eksikliği C08, adres çelişkisi C03, ABD doğum yeri F02 oldu. `lib/engine.js` Node tarafındaki motordur. `FATCA-CRS-Kontrol.html` sayfasının kendi kural kümesi vardır.

@@ -63,7 +63,7 @@ node test/run.js
 
 ## Sınır
 
-Araç belgeyi görmez, TIN'in o kişiye ait olduğunu soruşturmaz. Tüzel müşteriyi ayırır; Aktif/Pasif NFE incelemesini yapmaz. Ülke listesi 2023 GİB yedeğidir ve yenilenmelidir. Ayrıntı `docs/kapsam.md` sonundadır.
+Araç belgeyi görmez, TIN'in o kişiye ait olduğunu soruşturmaz. Tüzel müşteriyi ayırır; Aktif/Pasif NFE incelemesini yapmaz. Ülke listesi 2023 GİB yedeğidir ve yenilenmelidir. `FATCA-CRS-Kontrol.html` sayfasının kendi kural kümesi vardır; `lib/engine.js` Node tarafındaki motordur. Ayrıntı `docs/kapsam.md` sonundadır.
 
 ## Lisans
 
