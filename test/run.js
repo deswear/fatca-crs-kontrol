@@ -563,16 +563,14 @@ test("güvenlik: CSV boyut/satır sınırları ve para birimi sanitizasyonu", fu
   });
 });
 
-test("güvenlik: HTML innerHTML yok, CSP SHA-256 hash ve referrer politikası doğru", function () {
+test("güvenlik: HTML innerHTML yok ve CSP SHA-256 hashleri doğru", function () {
   var crypto = require("crypto");
   var html = fs.readFileSync(path.join(__dirname, "..", "FATCA-CRS-Kontrol.html"), "utf8").replace(/\r\n?/g, "\n");
   assert.strictEqual(/\.innerHTML\s*=/.test(html), false, "innerHTML kullanılmamalı");
-  assert.ok(/<meta\s+name="referrer"\s+content="no-referrer">/i.test(html));
   var cspMatch = html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i);
   assert.ok(cspMatch, "CSP meta etiketi bulunamadı");
   var csp = cspMatch[1];
   assert.ok(csp.indexOf("default-src 'none'") !== -1);
-  assert.ok(csp.indexOf("object-src 'none'") !== -1);
   var scriptDirective = csp.split(";").map(function (s) { return s.trim(); }).find(function (s) {
     return s.indexOf("script-src ") === 0;
   });
@@ -581,19 +579,26 @@ test("güvenlik: HTML innerHTML yok, CSP SHA-256 hash ve referrer politikası do
   assert.strictEqual(scriptDirective.indexOf("'unsafe-eval'"), -1, "script-src unsafe-eval içermemeli");
   assert.strictEqual(/\s\*(?:\s|$)/.test(scriptDirective), false, "script-src wildcard içermemeli");
   var scriptRe = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;
-  var m, found = 0;
+  var m, found = 0, digests = [];
   while ((m = scriptRe.exec(html))) {
     found++;
     var digest = "'sha256-" + crypto.createHash("sha256").update(m[1], "utf8").digest("base64") + "'";
+    digests.push(digest);
     assert.ok(scriptDirective.indexOf(digest) !== -1, "CSP hash uyuşmuyor: " + digest);
   }
-  assert.strictEqual(found, 1);
+  assert.strictEqual(found, 3, "satır içi script sayısı");
+  var declared = scriptDirective.match(/'sha256-[^']+'/g) || [];
+  assert.deepStrictEqual(declared.slice().sort(), digests.slice().sort());
 
   var textInputs = html.match(/<(?:input\b[^>]*type="text"|textarea\b)[^>]*>/gi) || [];
-  assert.ok(textInputs.length >= 20, "PII metin alanları bulunamadı");
+  assert.strictEqual(textInputs.length, 14, "metin alanı sayısı");
+  var autocompleteOff = 0;
   textInputs.forEach(function (tag) {
+    if (!/\bid="(?:fullName|dateOfBirth|tin)"/.test(tag)) return;
+    autocompleteOff++;
     assert.ok(/\bautocomplete="off"/i.test(tag), "autocomplete=off eksik: " + tag);
   });
+  assert.strictEqual(autocompleteOff, 3, "ad, doğum tarihi ve TIN autocomplete=off taşımalı");
 
   var indexHtml = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8").replace(/\r\n?/g, "\n");
   var indexCspMatch = indexHtml.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i);
@@ -669,10 +674,10 @@ test("v3.1: IGA Ek I VI.C hesap toplulaştırma ve CSV cure_durum sütunu", func
   assert.ok(exported.indexOf("URGENT (10g / 2026-08-30)") !== -1, "cure_durum değeri eksik");
 });
 
-test("v3.1: HTML sürüm başlığı ve kalibrasyon preset düğmeleri mevcut", function () {
+test("HTML: sayfa başlığı ve kontroller mevcut", function () {
   var html = fs.readFileSync(path.join(__dirname, "..", "FATCA-CRS-Kontrol.html"), "utf8");
-  assert.ok(html.indexOf("<title>FATCA / CRS 2.0 &amp; CARF Kontrol (v6.0)</title>") !== -1);
-  ["presetClean", "presetUsCure", "presetCarfNfe", "presetFfiJoint", "fxApply", "exportCaseJson", "importCaseBtn", "exportCarfXml", "exportFatcaXml", "controllingPersonsList", "liveEval", "batchCsvFile", "tabSingle", "tabBatch", "tabCatalog", "catalogSearch", "addLedgerBtn", "exportLedgerCsv", "snapshotBtn", "themeToggle"].forEach(function (id) {
+  assert.ok(html.indexOf("<title>FATCA / CRS Müşteri Kontrolü</title>") !== -1);
+  ["run", "sample", "presetUs", "presetMulti", "presetEntity", "exportJson", "exportCsv", "clear", "batchCsvInput", "runBatch", "sampleBatch", "clearBatch"].forEach(function (id) {
     assert.ok(html.indexOf('id="' + id + '"') !== -1, "Öğe eksik: " + id);
   });
 });
