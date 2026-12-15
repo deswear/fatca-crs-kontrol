@@ -920,6 +920,42 @@ test("PII duyarlı alan maskeleme ve rapor sızıntı önleme uç durumları", f
   assert.strictEqual(md.indexOf("10000001136"), -1, "TCKN/TIN markdown rapora sızmamalı");
 });
 
+test("TCKN ve VKN gelişmiş doğrulama ve kenar durumlar", function () {
+  assert.strictEqual(E.tcknGecerli(null), false);
+  assert.strictEqual(E.tcknGecerli(""), false);
+  assert.strictEqual(E.tcknGecerli("01000000146"), false);
+  assert.strictEqual(E.tcknGecerli("1000000014"), false);
+  assert.strictEqual(E.tcknGecerli("100000001466"), false);
+  assert.strictEqual(E.tcknGecerli("10000000147"), false);
+  assert.strictEqual(E.tcknGecerli("10000000146"), true);
+  assert.strictEqual(E.tcknGecerli("10000001136"), true);
+
+  assert.strictEqual(E.vknGecerli(null), false);
+  assert.strictEqual(E.vknGecerli(""), false);
+  assert.strictEqual(E.vknGecerli("054003397"), false);
+  assert.strictEqual(E.vknGecerli("05400339750"), false);
+  assert.strictEqual(E.vknGecerli("0540033976"), false);
+  assert.strictEqual(E.vknGecerli("0540033975"), true);
+  assert.strictEqual(E.vknGecerli("1234567890"), true);
+});
+
+test("Geçersiz TIN ve yer tutucu kenar durumları", function () {
+  assert.strictEqual(E.tinYerTutucu("123456789"), true);
+  assert.strictEqual(E.tinYerTutucu("N/A"), true);
+  assert.strictEqual(E.tinYerTutucu("10000000146"), false);
+
+  assert.strictEqual(E.usTinTur("000-12-3456"), null);
+  assert.strictEqual(E.usTinTur("666-12-3456"), null);
+  assert.strictEqual(E.usTinTur("123-00-3456"), null);
+  assert.strictEqual(E.usTinTur("912-69-1234"), null);
+
+  assert.strictEqual(E.tinDogrula("TR", "10000000146"), "ok");
+  assert.notStrictEqual(E.tinDogrula("TR", "10000000147"), "ok");
+  assert.notStrictEqual(E.tinDogrula("DE", "65929970488"), "ok");
+  assert.notStrictEqual(E.tinDogrula("NL", "111222334"), "ok");
+  assert.notStrictEqual(E.tinDogrula("UA", "3184710692"), "ok");
+});
+
 if (failed) {
   console.error(failed + " test başarısız");
   process.exit(1);
