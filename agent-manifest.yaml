@@ -1,0 +1,24 @@
+schema_version: 1
+repo_slug: "deswear/fatca-crs-kontrol"
+wave: 1
+mode: "test_only"
+test_cmd: "node test/run.js"
+max_lint_diff_lines: 200
+
+allowed_paths:
+  - "test/**"
+
+forbidden_paths:
+  - "AGENTS.md"
+  - "agent-manifest.yaml"
+  - "policy.yaml"
+  - ".github/**"
+  - "CODEOWNERS"
+  - "package.json"
+  - "package-lock.json"
+  - "LICENSE"
+  - ".env*"
+
+module_ownership:
+  default: "single_writer_per_issue"
+  branch_pattern: "agent/issue-{issue_number}"

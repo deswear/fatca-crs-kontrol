@@ -1,0 +1,7 @@
+# Mandatory human review (@deswear) for governance, CI, license & package config
+/AGENTS.md @deswear
+/agent-manifest.yaml @deswear
+/.github/ @deswear
+/package.json @deswear
+/LICENSE @deswear
+.env* @deswear
