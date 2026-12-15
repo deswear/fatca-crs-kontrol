@@ -891,6 +891,35 @@ test("v6.0: vaka farkı (diffCaseStates) TIN maskeleme ve Markdown denetim rapor
   assert.strictEqual(md.indexOf("Gizli Kişi"), -1, "Markdown rapora ad sızmamalı");
 });
 
+test("CSV formül enjeksiyonu koruması uç durumları", function () {
+  assert.strictEqual(E.excelSafe("=SUM(A1:A10)"), "'=SUM(A1:A10)");
+  assert.strictEqual(E.excelSafe("+cmd|' /C calc'!A0"), "'+cmd|' /C calc'!A0");
+  assert.strictEqual(E.excelSafe("@SUM(1,2)"), "'@SUM(1,2)");
+  assert.strictEqual(E.excelSafe("-1+1"), "'-1+1");
+  assert.strictEqual(E.excelSafe("Normal Metin"), "Normal Metin");
+});
+
+test("PII duyarlı alan maskeleme ve rapor sızıntı önleme uç durumları", function () {
+  var diffs = E.diffCaseStates(
+    { primaryGiin: "ABCDEF.12345.LE.792", tin_2: "123456789", status: "old" },
+    { primaryGiin: "XYZ888.99999.SL.111", tin_2: "987654321", status: "new" }
+  );
+  var giinDiff = diffs.find(function (d) { return d.field === "primaryGiin"; });
+  var tinDiff = diffs.find(function (d) { return d.field === "tin_2"; });
+  assert.ok(giinDiff && giinDiff.before === "***" && giinDiff.after === "***");
+  assert.ok(tinDiff && tinDiff.before === "***" && tinDiff.after === "***");
+
+  var rec = {
+    ad_soyad: "Gizli Müsteri", musteriTipi: "G", vatandaslik: "TR", dogumUlkesi: "US",
+    slots: [{ ulke: "US", tin: "999-88-7777" }, { ulke: "TR", tin: "10000001136" }]
+  };
+  var ev = E.evaluate(rec, { today: "2026-08-20" });
+  var md = E.buildAuditMarkdown(rec, ev);
+  assert.strictEqual(md.indexOf("Gizli Müsteri"), -1, "ad_soyad markdown rapora sızmamalı");
+  assert.strictEqual(md.indexOf("999-88-7777"), -1, "TIN markdown rapora sızmamalı");
+  assert.strictEqual(md.indexOf("10000001136"), -1, "TCKN/TIN markdown rapora sızmamalı");
+});
+
 if (failed) {
   console.error(failed + " test başarısız");
   process.exit(1);
