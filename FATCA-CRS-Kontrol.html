@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HzaDhfbpsLnRA865ZgVr8LoNvvm/0a773lDyUYI3xiY='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Fwck1g+wUnKK6AmrS4blVexv9JhCjsNC/tmlmgLPH+w='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>FATCA / CRS 2.0 &amp; CARF Kontrol (v6.0)</title>
 <style>
@@ -634,6 +634,17 @@
     padding-top: 20px;
   }
 }
+
+/* === Progressive Disclosure Accordions === */
+.accordion-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 0 14px; border-bottom: 1px solid #D5DCE4; margin-bottom: 8px; }
+.accordion-hint { margin: 0; font-size: 13px; color: #475569; }
+.accordion-toggle-all { background: transparent; border: 1px solid #143A66; color: #143A66; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; border-radius: 0; }
+.accordion-toggle-all:hover { background: #143A66; color: #fff; }
+.workbench-forms section.card:not(.action-dock) > .card-h { cursor: pointer; user-select: none; position: relative; padding-right: 38px; transition: opacity 0.15s ease; }
+.workbench-forms section.card:not(.action-dock) > .card-h::after { content: "−"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: ui-monospace, Consolas, monospace; font-size: 18px; font-weight: 600; color: #143A66; line-height: 1; }
+.workbench-forms section.card.card-collapsed:not(.action-dock) > .card-h::after { content: "+"; }
+.workbench-forms section.card.card-collapsed:not(.action-dock) > :not(.card-h) { display: none !important; }
+.workbench-forms section.card.card-collapsed:not(.action-dock) { padding-top: 12px !important; padding-bottom: 12px !important; }
 </style>
 </head>
 <body>
@@ -670,6 +681,10 @@
 
   <div class="workbench" id="singleView">
   <div class="workbench-forms">
+  <div class="accordion-toolbar">
+    <p class="accordion-hint" id="accordionHint">Hızlı test için üstten bir senaryo seçin veya bölümleri genişletin.</p>
+    <button type="button" class="accordion-toggle-all" id="toggleAllSectionsBtn">Tüm Bölümleri Aç</button>
+  </div>
   <section class="card">
     <div class="card-h"><span class="step">1</span><h2 data-i18n="s1">Kişi bilgileri</h2></div>
     <div class="grid">
@@ -694,7 +709,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card card-collapsed">
     <div class="card-h"><span class="step">2</span><h2 data-i18n="s2">Vergi mukimliği</h2></div>
     <p class="note" data-i18n="s2note">En fazla üç ülke. TIN yoksa A, B veya C seçin. B için alttaki açıklama zorunludur.</p>
     <div class="grid">
@@ -717,7 +732,7 @@
     <p class="note" style="margin-top:8px" data-i18n="abc">A: ülke TIN vermiyor. B: müşteri TIN alamadı. C: ülkenin hukuku TIN istemiyor.</p>
   </section>
 
-  <section class="card">
+  <section class="card card-collapsed">
     <div class="card-h"><span class="step">3</span><h2 data-i18n="s3">Hesap bilgileri</h2></div>
     <div class="grid">
       <label class="f"><span data-i18n="addr">İkamet adresi ülkesi</span><input type="text" id="addressCountry" placeholder="TR" autocomplete="off" maxlength="80"></label>
@@ -750,7 +765,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card card-collapsed">
     <div class="card-h"><span class="step">4</span><h2 data-i18n="s5">Önceki beyan</h2></div>
     <p class="note" data-i18n="priorNote">Dosyada daha eski bir öz beyan varsa. Boşsa bu bölüm atlanır.</p>
     <div class="grid">
@@ -767,7 +782,7 @@
     </div>
   </section>
 
-  <section class="card" id="v22Section">
+  <section class="card card-collapsed" id="v22Section">
     <div class="card-h"><span class="step">5</span><h2 data-i18n="v22Title">CRS 2.0 / CARF, FATCA GIIN &amp; Çevrimdışı Referans Paketleri</h2></div>
     <p class="note" data-i18n="v22Note">OECD CRS 2.0 (SEMP/CBDC, Kontrol Eden Kişi rol kodu CRS801–CRS807, Ortak Hesap), CARF (KVHS) ve IRS GIIN ön kontrolleri. Referans dosyaları yalnız yerel tarayıcı belleğinde (RAM) okunur.</p>
     <div class="grid">
@@ -2292,13 +2307,73 @@ if ($("snapshotBtn")) {
   });
 }
 
-if (typeof URLSearchParams !== "undefined") {
-  var qLang = new URLSearchParams(window.location.search).get("lang");
-  if (qLang && qLang.toLowerCase() === "en") {
-    LANG = "en";
+(function initAutoLang() {
+  var resolved = null;
+  if (typeof URLSearchParams !== "undefined") {
+    var qLang = new URLSearchParams(window.location.search).get("lang");
+    if (qLang && (qLang.toLowerCase() === "en" || qLang.toLowerCase() === "tr")) {
+      resolved = qLang.toLowerCase();
+    }
+  }
+  if (!resolved && typeof navigator !== "undefined" && navigator.language && !/^tr/i.test(navigator.language)) {
+    resolved = "en";
+  }
+  if (resolved && resolved !== LANG) {
+    LANG = resolved;
     applyLang();
   }
-}
+})();
+
+/* === Progressive Disclosure Accordion Logic === */
+(function initAccordions() {
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".workbench-forms section.card:not(.action-dock)"));
+  var toggleBtn = document.getElementById("toggleAllSectionsBtn");
+  var hintEl = document.getElementById("accordionHint");
+  function syncAccordionUi() {
+    var allOpen = cards.length > 0 && cards.every(function (c) { return !c.classList.contains("card-collapsed"); });
+    var isEn = (typeof LANG !== "undefined" && LANG === "en");
+    if (toggleBtn) {
+      toggleBtn.textContent = isEn
+        ? (allOpen ? "Collapse sections" : "Expand all sections")
+        : (allOpen ? "Bölümleri Daralt" : "Tüm Bölümleri Aç");
+    }
+    if (hintEl) {
+      hintEl.textContent = isEn
+        ? "Pick a Quick Preset above for an instant scored check, or expand form sections below."
+        : "Hızlı test için üstten bir senaryo seçin veya aşağıdaki bölümleri genişletin.";
+    }
+    cards.forEach(function (c) {
+      var h = c.querySelector(".card-h");
+      if (h) h.setAttribute("aria-expanded", c.classList.contains("card-collapsed") ? "false" : "true");
+    });
+  }
+  cards.forEach(function (card) {
+    var h = card.querySelector(".card-h");
+    if (!h) return;
+    h.setAttribute("role", "button");
+    h.setAttribute("tabindex", "0");
+    function toggle() {
+      card.classList.toggle("card-collapsed");
+      syncAccordionUi();
+    }
+    h.addEventListener("click", toggle);
+    h.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); }
+    });
+  });
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function () {
+      var shouldExpand = cards.some(function (c) { return c.classList.contains("card-collapsed"); });
+      cards.forEach(function (c) { c.classList.toggle("card-collapsed", !shouldExpand); });
+      syncAccordionUi();
+    });
+  }
+  var langBtn = document.getElementById("lang");
+  if (langBtn) {
+    langBtn.addEventListener("click", function () { setTimeout(syncAccordionUi, 0); });
+  }
+  syncAccordionUi();
+})();
 
 fetch("data/crs-partners.json").then(function (r) {
   if (!r.ok) throw new Error("no");
