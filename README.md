@@ -1,5 +1,7 @@
 # FATCA / CRS 2.0 & CARF öz beyan kontrolü (v6.0)
 
+![FATCA / CRS — Offline Pre-Check Ledger (Swiss Modernist)](docs/swiss-hero.png)
+
 Bir müşterinin öz beyanını girersiniz. Araç üç şeyden birini söyler: **Makul**, **Makul değil** veya **Manuel inceleme**. Makul değilse hangi belgeyi isteyeceğinizi listeler.
 
 Bu bir ön kontroldür. Hukuki görüş değildir. Veri tarayıcıdan dışarı gitmez.

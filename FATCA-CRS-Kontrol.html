@@ -9,30 +9,30 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #f6f7fb;
-    --bg-accent: #dfe8f9;
-    --bg-accent-2: #e3f4ef;
-    --card: #ffffff;
-    --card-subtle: #f8fafd;
-    --ink: #0f172a;
-    --muted: #4b5d78;
-    --line: #dfe6f1;
-    --line-strong: #c3d0e4;
-    --accent: #1d4ed8;
-    --accent-2: #0f2d5c;
-    --accent-hover: #1e40af;
-    --accent-soft: #eaf0ff;
-    --ok: #0b7a5c;
-    --ok-soft: #e6f7f1;
-    --bad: #c81e3a;
-    --bad-soft: #feecef;
-    --man: #c2610c;
-    --man-soft: #fef4e6;
-    --input: #ffffff;
-    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 28px rgba(29, 78, 216, .05);
-    --shadow-lg: 0 6px 18px rgba(15, 23, 42, .08), 0 18px 40px rgba(29, 78, 216, .09);
-    --focus: #2563eb;
-    --radius: 14px;
+    --bg: #F5F2EA;
+    --bg-accent: #F5F2EA;
+    --bg-accent-2: #F5F2EA;
+    --card: #F5F2EA;
+    --card-subtle: #EFECE2;
+    --ink: #151514;
+    --muted: #525049;
+    --line: #D6CFC2;
+    --line-strong: #151514;
+    --accent: #1E3A5F;
+    --accent-2: #151514;
+    --accent-hover: #142945;
+    --accent-soft: #E9EDF2;
+    --ok: #1B5E4B;
+    --ok-soft: #E6EFEA;
+    --bad: #991B1B;
+    --bad-soft: #F7E8E8;
+    --man: #B45309;
+    --man-soft: #F5ECE0;
+    --input: #FAF8F2;
+    --shadow: none;
+    --shadow-lg: none;
+    --focus: #1E3A5F;
+    --radius: 0px;
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
@@ -416,6 +416,60 @@
     .verdict { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .print-sig-box { display: block; }
   }
+
+
+/* === Swiss Modernist Warm-Cream Flat Editorial Layer === */
+:root:not([data-theme="dark"]) body {
+  background: #F5F2EA !important;
+  color: #151514 !important;
+}
+:root:not([data-theme="dark"]) .card,
+:root:not([data-theme="dark"]) .banner,
+:root:not([data-theme="dark"]) .table-wrap,
+:root:not([data-theme="dark"]) details.ref-accordion {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #D6CFC2 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:root:not([data-theme="dark"]) .kpi-card,
+:root:not([data-theme="dark"]) .routing-card,
+:root:not([data-theme="dark"]) .agg-box,
+:root:not([data-theme="dark"]) .hits li,
+:root:not([data-theme="dark"]) .docs li {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #D6CFC2 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:root:not([data-theme="dark"]) .notice-box {
+  background: #EFECE2 !important;
+  border: none !important;
+  border-left: 2px solid #1E3A5F !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:root:not([data-theme="dark"]) .mode-tabs,
+:root:not([data-theme="dark"]) .mode-tab,
+:root:not([data-theme="dark"]) .trust-pill,
+:root:not([data-theme="dark"]) .calib-chip,
+:root:not([data-theme="dark"]) .filter-pill,
+:root:not([data-theme="dark"]) label.c,
+:root:not([data-theme="dark"]) button,
+:root:not([data-theme="dark"]) input[type=text],
+:root:not([data-theme="dark"]) select,
+:root:not([data-theme="dark"]) textarea {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:root:not([data-theme="dark"]) .mode-tabs {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #151514 !important;
+}
+
 </style>
 </head>
 <body>
