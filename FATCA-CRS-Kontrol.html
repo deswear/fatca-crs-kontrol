@@ -9,29 +9,29 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #F5F2EA;
-    --bg-accent: #F5F2EA;
-    --bg-accent-2: #F5F2EA;
-    --card: #F5F2EA;
-    --card-subtle: #EFECE2;
-    --ink: #151514;
-    --muted: #525049;
-    --line: #D6CFC2;
-    --line-strong: #151514;
-    --accent: #1E3A5F;
-    --accent-2: #151514;
-    --accent-hover: #142945;
-    --accent-soft: #E9EDF2;
-    --ok: #1B5E4B;
-    --ok-soft: #E6EFEA;
-    --bad: #991B1B;
-    --bad-soft: #F7E8E8;
+    --bg: #F7F8FA;
+    --bg-accent: #F7F8FA;
+    --bg-accent-2: #F7F8FA;
+    --card: #F7F8FA;
+    --card-subtle: #EFF2F6;
+    --ink: #0F172A;
+    --muted: #526071;
+    --line: #D5DCE4;
+    --line-strong: #0F172A;
+    --accent: #143A66;
+    --accent-2: #0F172A;
+    --accent-hover: #0F2C4E;
+    --accent-soft: #E9EEF5;
+    --ok: #0F6B50;
+    --ok-soft: #E6F2EE;
+    --bad: #A61C3C;
+    --bad-soft: #F8E8EC;
     --man: #B45309;
-    --man-soft: #F5ECE0;
-    --input: #FAF8F2;
+    --man-soft: #F6EDE2;
+    --input: #F7F8FA;
     --shadow: none;
     --shadow-lg: none;
-    --focus: #1E3A5F;
+    --focus: #143A66;
     --radius: 0px;
   }
   :root[data-theme="dark"] {
@@ -372,29 +372,31 @@
   }
 
 /* === Swiss Modernist Warm-Cream Flat Editorial Layer (v2) === */
+/* Identity: Swiss Private-Banking Regulatory Ledger (Cool Platinum + Geneva Navy, Neo-Grotesque Sans) */
 :root:not([data-theme="dark"]) body {
-  background: #F5F2EA !important;
-  color: #151514 !important;
-  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: #F7F8FA !important;
+  color: #0F172A !important;
+  font-family: "Helvetica Neue", "Segoe UI", system-ui, -apple-system, Arial, sans-serif !important;
+  font-variant-numeric: tabular-nums;
 }
 :root:not([data-theme="dark"]) .site {
-  border-bottom: 1px solid #151514;
+  border-bottom: 1.5px solid #0F172A;
   padding-bottom: 20px;
   margin-bottom: 18px;
 }
 :root:not([data-theme="dark"]) h1,
 :root:not([data-theme="dark"]) h2 {
-  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  color: #151514;
+  font-family: "Helvetica Neue", "Segoe UI", system-ui, -apple-system, Arial, sans-serif !important;
+  color: #0F172A;
 }
-:root:not([data-theme="dark"]) h1 { font-size: 32px; letter-spacing: -0.025em; font-weight: 700; }
-:root:not([data-theme="dark"]) h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
-:root:not([data-theme="dark"]) .eyebrow { color: #1E3A5F !important; letter-spacing: 0.14em; }
+:root:not([data-theme="dark"]) h1 { font-size: 30px; letter-spacing: -0.03em; font-weight: 700; }
+:root:not([data-theme="dark"]) h2 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; }
+:root:not([data-theme="dark"]) .eyebrow { color: #143A66 !important; letter-spacing: 0.14em; }
 :root:not([data-theme="dark"]) .purpose,
 :root:not([data-theme="dark"]) .note,
 :root:not([data-theme="dark"]) .hint,
 :root:not([data-theme="dark"]) .kpi-sub,
-:root:not([data-theme="dark"]) .kpi-label { color: #525049 !important; }
+:root:not([data-theme="dark"]) .kpi-label { color: #526071 !important; }
 
 /* Zero 4-sided pills / badges */
 :root:not([data-theme="dark"]) .trust-pill,
@@ -407,21 +409,21 @@
   padding: 0 !important;
   box-shadow: none !important;
   font-weight: 700 !important;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   font-size: 11px !important;
 }
-:root:not([data-theme="dark"]) .trust-pill { color: #1B5E4B !important; }
+:root:not([data-theme="dark"]) .trust-pill { color: #0F6B50 !important; }
 :root:not([data-theme="dark"]) .filter-pill.active {
-  color: #1E3A5F !important;
-  border-bottom: 2px solid #1E3A5F !important;
+  color: #143A66 !important;
+  border-bottom: 2px solid #143A66 !important;
 }
 
 /* Flush underline tabs */
 :root:not([data-theme="dark"]) .mode-bar {
   padding-top: 2px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #D6CFC2;
+  border-bottom: 1px solid #D5DCE4;
   margin-bottom: 16px;
 }
 :root:not([data-theme="dark"]) .mode-tabs {
@@ -434,29 +436,29 @@
 }
 :root:not([data-theme="dark"]) .mode-tab {
   background: transparent !important;
-  color: #525049 !important;
+  color: #526071 !important;
   border: none !important;
   border-bottom: 2px solid transparent !important;
   border-radius: 0 !important;
   padding: 8px 0 !important;
   font-weight: 600 !important;
 }
-:root:not([data-theme="dark"]) .mode-tab:hover { color: #151514 !important; background: transparent !important; }
+:root:not([data-theme="dark"]) .mode-tab:hover { color: #0F172A !important; background: transparent !important; }
 :root:not([data-theme="dark"]) .mode-tab.active {
-  color: #151514 !important;
+  color: #143A66 !important;
   background: transparent !important;
-  border-bottom: 2px solid #1E3A5F !important;
+  border-bottom: 2px solid #143A66 !important;
 }
 
-/* Borderless secondary buttons -> underlined Swiss typographic links */
+/* Borderless secondary links */
 :root:not([data-theme="dark"]) button,
 :root:not([data-theme="dark"]) #lang,
 :root:not([data-theme="dark"]) #themeToggle,
 :root:not([data-theme="dark"]) .preset-bar button {
   background: transparent !important;
-  color: #151514 !important;
+  color: #0F172A !important;
   border: none !important;
-  border-bottom: 1px solid #B8B0A0 !important;
+  border-bottom: 1px solid #B8C4D4 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 6px 2px !important;
@@ -466,39 +468,36 @@
 :root:not([data-theme="dark"]) #lang:hover,
 :root:not([data-theme="dark"]) #themeToggle:hover,
 :root:not([data-theme="dark"]) .preset-bar button:hover {
-  color: #1E3A5F !important;
-  border-bottom-color: #1E3A5F !important;
+  color: #143A66 !important;
+  border-bottom-color: #143A66 !important;
   background: transparent !important;
 }
 :root:not([data-theme="dark"]) .header-controls { gap: 18px !important; }
 :root:not([data-theme="dark"]) .preset-bar { gap: 14px !important; }
-:root:not([data-theme="dark"]) .preset-bar .note { color: #525049 !important; font-weight: 600 !important; }
+:root:not([data-theme="dark"]) .preset-bar .note { color: #526071 !important; font-weight: 600 !important; }
 
-/* SINGLE solid primary action */
+/* SINGLE solid Geneva navy primary button */
 :root:not([data-theme="dark"]) button.primary {
-  background: #1E3A5F !important;
-  color: #F5F2EA !important;
+  background: #143A66 !important;
+  color: #F7F8FA !important;
   border: none !important;
   padding: 10px 22px !important;
   border-radius: 0 !important;
 }
-:root:not([data-theme="dark"]) button.primary:hover {
-  background: #151514 !important;
-  color: #F5F2EA !important;
-}
+:root:not([data-theme="dark"]) button.primary:hover { background: #0F172A !important; color: #F7F8FA !important; }
 
-/* Open editorial banners & sections (zero 4-sided box fills) */
+/* Open ledger bands */
 :root:not([data-theme="dark"]) .banner {
   background: transparent !important;
-  color: #3D3B36 !important;
+  color: #334155 !important;
   border: none !important;
-  border-bottom: 1px solid #D6CFC2 !important;
+  border-bottom: 1px solid #D5DCE4 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 6px 0 14px !important;
 }
 :root:not([data-theme="dark"]) .workbench-rail {
-  border-left: 1px solid #D6CFC2;
+  border-left: 1px solid #D5DCE4;
   padding-left: 28px;
 }
 :root:not([data-theme="dark"]) .card,
@@ -506,20 +505,16 @@
 :root:not([data-theme="dark"]) details.ref-accordion {
   background: transparent !important;
   border: none !important;
-  border-top: 1px solid #D6CFC2 !important;
+  border-top: 1px solid #D5DCE4 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 24px 0 !important;
 }
 :root:not([data-theme="dark"]) .card:first-child { border-top: none !important; padding-top: 10px !important; }
-:root:not([data-theme="dark"]) .card-h {
-  border-bottom: none !important;
-  padding-bottom: 0 !important;
-  margin-bottom: 16px !important;
-}
+:root:not([data-theme="dark"]) .card-h { border-bottom: none !important; padding-bottom: 0 !important; margin-bottom: 16px !important; }
 :root:not([data-theme="dark"]) .step {
   background: transparent !important;
-  color: #1E3A5F !important;
+  color: #143A66 !important;
   border: none !important;
   width: auto !important;
   height: auto !important;
@@ -529,9 +524,9 @@
   padding-right: 4px !important;
 }
 
-/* Bottom-hairline ledger inputs (zero rectangular boxes) */
+/* Bottom-hairline banking ledger inputs */
 :root:not([data-theme="dark"]) label.f {
-  color: #525049 !important;
+  color: #526071 !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   text-transform: uppercase;
@@ -542,53 +537,52 @@
 :root:not([data-theme="dark"]) input[type=number],
 :root:not([data-theme="dark"]) select {
   background: transparent !important;
-  color: #151514 !important;
+  color: #0F172A !important;
   border: none !important;
-  border-bottom: 1px solid #B8B0A0 !important;
+  border-bottom: 1px solid #B8C4D4 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 8px 0 6px !important;
   font-size: 14.5px !important;
   font-weight: 500 !important;
+  font-variant-numeric: tabular-nums;
 }
 :root:not([data-theme="dark"]) textarea {
   background: transparent !important;
-  color: #151514 !important;
+  color: #0F172A !important;
   border: none !important;
-  border-top: 1px solid #D6CFC2 !important;
-  border-bottom: 1px solid #B8B0A0 !important;
+  border-top: 1px solid #D5DCE4 !important;
+  border-bottom: 1px solid #B8C4D4 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 8px 0 !important;
 }
 :root:not([data-theme="dark"]) input[type=text]::placeholder,
-:root:not([data-theme="dark"]) textarea::placeholder { color: #8A8478 !important; }
+:root:not([data-theme="dark"]) textarea::placeholder { color: #7C8B9E !important; }
 :root:not([data-theme="dark"]) input[type=text]:focus,
 :root:not([data-theme="dark"]) select:focus,
 :root:not([data-theme="dark"]) textarea:focus {
-  border-bottom: 2px solid #1E3A5F !important;
+  border-bottom: 2px solid #143A66 !important;
   outline: none !important;
 }
 :root:not([data-theme="dark"]) .grid { gap: 18px 28px !important; }
 
-/* Flat inline checkboxes */
 :root:not([data-theme="dark"]) label.c {
   background: transparent !important;
-  color: #151514 !important;
+  color: #0F172A !important;
   border: none !important;
-  border-bottom: 1px solid #E5DFD2 !important;
+  border-bottom: 1px solid #E3E8EE !important;
   border-radius: 0 !important;
   padding: 10px 0 !important;
   box-shadow: none !important;
 }
-:root:not([data-theme="dark"]) label.c:hover { background: transparent !important; color: #1E3A5F !important; }
-:root:not([data-theme="dark"]) label.c input { accent-color: #1E3A5F !important; }
+:root:not([data-theme="dark"]) label.c:hover { background: transparent !important; color: #143A66 !important; }
+:root:not([data-theme="dark"]) label.c input { accent-color: #143A66 !important; }
 
-/* Open action dock */
 :root:not([data-theme="dark"]) .action-dock {
-  background: #F5F2EA !important;
+  background: #F7F8FA !important;
   border: none !important;
-  border-top: 1px solid #151514 !important;
+  border-top: 1.5px solid #0F172A !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
@@ -598,46 +592,45 @@
 }
 :root:not([data-theme="dark"]) .actions { gap: 16px !important; }
 
-/* Inner list & notice items — single hairline only */
 :root:not([data-theme="dark"]) .kpi-card,
 :root:not([data-theme="dark"]) .routing-card,
 :root:not([data-theme="dark"]) .agg-box,
 :root:not([data-theme="dark"]) .hits li,
 :root:not([data-theme="dark"]) .docs li {
   background: transparent !important;
-  color: #151514 !important;
+  color: #0F172A !important;
   border: none !important;
-  border-bottom: 1px solid #D6CFC2 !important;
+  border-bottom: 1px solid #D5DCE4 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 12px 0 !important;
 }
 :root:not([data-theme="dark"]) .notice-box {
   background: transparent !important;
-  color: #151514 !important;
+  color: #0F172A !important;
   border: none !important;
-  border-left: 2px solid #1E3A5F !important;
+  border-left: 2px solid #143A66 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 4px 0 4px 14px !important;
 }
 :root:not([data-theme="dark"]) .notice-pre {
   background: transparent !important;
-  color: #151514 !important;
+  color: #0F172A !important;
   border: none !important;
-  border-top: 1px solid #D6CFC2 !important;
-  border-bottom: 1px solid #D6CFC2 !important;
+  border-top: 1px solid #D5DCE4 !important;
+  border-bottom: 1px solid #D5DCE4 !important;
   border-radius: 0 !important;
   padding: 10px 0 !important;
 }
-:root:not([data-theme="dark"]) .v-ok { background: #1B5E4B !important; color: #F5F2EA !important; padding: 3px 8px !important; }
-:root:not([data-theme="dark"]) .v-bad { background: #991B1B !important; color: #F5F2EA !important; padding: 3px 8px !important; }
-:root:not([data-theme="dark"]) .v-man { background: #B45309 !important; color: #F5F2EA !important; padding: 3px 8px !important; }
+:root:not([data-theme="dark"]) .v-ok { background: #0F6B50 !important; color: #F7F8FA !important; padding: 3px 8px !important; }
+:root:not([data-theme="dark"]) .v-bad { background: #A61C3C !important; color: #F7F8FA !important; padding: 3px 8px !important; }
+:root:not([data-theme="dark"]) .v-man { background: #B45309 !important; color: #F7F8FA !important; padding: 3px 8px !important; }
 @media (max-width: 960px) {
   :root:not([data-theme="dark"]) .workbench-rail {
     border-left: none;
     padding-left: 0;
-    border-top: 1px solid #D6CFC2;
+    border-top: 1px solid #D5DCE4;
     padding-top: 20px;
   }
 }
