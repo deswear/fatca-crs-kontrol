@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>fatca-crs-kontrol Technical Notes</title>
+    <link>https://deswear.github.io/fatca-crs-kontrol/</link>
+    <description>Release notes and technical documentation for fatca-crs-kontrol.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 20 Dec 2026 11:10:00 GMT</lastBuildDate>
+    <item>
+      <title>Deterministic FATCA and 142-Country CRS TIN Pre-Check</title>
+      <link>https://deswear.github.io/fatca-crs-kontrol/guides/fatca-crs-142-country-tin-precheck.html</link>
+      <guid>https://deswear.github.io/fatca-crs-kontrol/guides/fatca-crs-142-country-tin-precheck.html</guid>
+      <pubDate>Sun, 20 Dec 2026 11:10:00 GMT</pubDate>
+      <description>Offline IRS 26 CFR 1.1471-4 indicia and OECD CRS 142-country TIN format pre-checks with bulk CSV triage.</description>
+    </item>
+  </channel>
+</rss>
