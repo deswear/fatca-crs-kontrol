@@ -956,6 +956,37 @@ test("Geçersiz TIN ve yer tutucu kenar durumları", function () {
   assert.notStrictEqual(E.tinDogrula("UA", "3184710692"), "ok");
 });
 
+test("sıfır genişlikli karakterler ülke, telefon, TCKN ve tarihi bozmaz", function () {
+  assert.strictEqual(E.ulkeCoz("U\u200bS"), "US");
+  assert.strictEqual(E.ulkeCoz("\ufeffUS"), "US");
+  var dual = idsOf(clean({ vatandaslik: "TR, U\u200cS" }));
+  assert.ok(dual.indexOf("F01") !== -1);
+  assert.ok(dual.indexOf("F11") !== -1);
+  var phone = idsOf(clean({ telefon_1: "+1\u200b 212 555 0199" }));
+  assert.ok(phone.indexOf("F05") !== -1);
+  assert.ok(phone.indexOf("F11") !== -1);
+  assert.strictEqual(E.tcknGecerli("10000000146\u200b"), true);
+  setEq(idsOf(clean({ tin_1: "10000000146\ufeff" })), []);
+  assert.ok(idsOf(clean({ ozbeyan_tarihi: "01.03.2026\u200b" })).indexOf("C19") === -1);
+});
+
+test("NANP: Kanada alan kodu ABD göstergesi sayılmaz", function () {
+  var toronto = E.telefonUlkeleri("+1 416 555 0199");
+  assert.ok(toronto && toronto.size === 1 && toronto.has("CA"));
+  function ids(tel) { return idsOf(clean({ telefon_1: tel })); }
+  ["+1 416 555 0199", "+1 514 555 0199"].forEach(function (tel) {
+    var out = ids(tel);
+    assert.ok(out.indexOf("C06") !== -1, tel);
+    assert.ok(out.indexOf("F05") === -1, tel);
+    assert.ok(out.indexOf("F11") === -1, tel);
+  });
+  ["+1 212 555 0199", "+1 787 555 0199"].forEach(function (tel) {
+    var out = ids(tel);
+    assert.ok(out.indexOf("F05") !== -1, tel);
+    assert.ok(out.indexOf("F11") !== -1, tel);
+  });
+});
+
 if (failed) {
   console.error(failed + " test başarısız");
   process.exit(1);
