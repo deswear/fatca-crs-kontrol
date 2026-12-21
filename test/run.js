@@ -956,6 +956,8 @@ test("Geçersiz TIN ve yer tutucu kenar durumları", function () {
   assert.notStrictEqual(E.tinDogrula("UA", "3184710692"), "ok");
 });
 
+require("./issue24_boundary.test.js")(test);
+
 if (failed) {
   console.error(failed + " test başarısız");
   process.exit(1);

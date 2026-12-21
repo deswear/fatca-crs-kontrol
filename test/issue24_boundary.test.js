@@ -13,7 +13,8 @@ function runIssue24BoundaryTests(testFn) {
     assert.strictEqual(TinRules.tinCountryCheck("INVALID", "123456789"), null);
     assert.strictEqual(TinRules.tinCountryCheck("TR", "10000000146"), null);
     assert.strictEqual(TinRules.tinCountryCheck("US", "123-45-6789").ok, true);
-    assert.strictEqual(TinRules.tinCountryCheck("US", "000-00-0000").ok, false);
+    assert.strictEqual(TinRules.tinCountryCheck("US", "12345").ok, false);
+    assert.strictEqual(E.tinDogrula("US", "000-00-0000"), "hata");
     assert.strictEqual(TinRules.tinCountryCheck("DE", "65929970489").ok, true);
   });
 
@@ -35,7 +36,7 @@ function runIssue24BoundaryTests(testFn) {
     assert.strictEqual(E.tinYerTutucu("999999999"), true);
     assert.strictEqual(E.tinYerTutucu("N/A"), true);
     assert.strictEqual(E.tinDogrula("US", "123-45-6789"), "ok");
-    assert.strictEqual(E.tinDogrula("TR", "0000000000"), "uyari");
+    assert.strictEqual(E.tinDogrula("TR", "0000000000"), "hata");
     assert.strictEqual(E.tinDogrula("DE", "invalid_tin"), "hata");
   });
 }
