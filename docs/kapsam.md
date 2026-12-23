@@ -64,7 +64,7 @@ Katalog kuralları F01–F11 ve C01–C20'dır. Altlarındaki satırlar, formda 
 | C24 | Yüksek | Yeni öz beyan veya KYC ile uyumlu açıklama ve belge | CRS Yorumu, IV. Bölüm, par. 23, Örnek 1 (AML/KYC belgesiyle çelişki) |
 | R01 | Yüksek | İlişki yöneticisinin notu ve gerekirse yeni öz beyan | CRS Yorumu, IV. Bölüm, par. 25: kurum yanlış olduğunu biliyor veya bilmesi gerekiyorsa öz beyan makul değildir |
 | R02 | Orta | İlişki yöneticisi sorgu notu | IGA Ek I yüksek değerli hesap incelemesi; CRS'de yüksek değerli hesapta ek sorgu |
-| R09 | Orta (yalnız ABD ise Düşük) | Güncel GİB bildirim listesi kaydı | CRS Bölüm I raporlanabilir ülke. ABD CRS ortağı değildir; FATCA yolu ayrıdır. Listede gömülü olan GİB 2023 Ek 2 yedeğidir |
+| R09 | Orta (yalnız ABD ise Düşük) | Güncel GİB bildirim listesi kaydı | CRS Bölüm I raporlanabilir ülke. ABD CRS ortağı değildir; FATCA yolu ayrıdır. Gömülü liste 03.12.2026 tarihli OECD aktif CRS değişim ilişkilerine (113 aktif ortak: 90 karşılıklı gönderim + 23 tek yönlü) dayanır; fiilî raporlamada kurumun güncel GİB bildirim listesi esas alınır |
 | E01 | Orta | W-8BEN-E ve kontrol eden kişi öz beyanı | IGA Ek I Bölüm IV–V ve CRS Bölüm V–VI tüzel hesaplar. Bu sürüm onları incelemez, yalnızca ayırır |
 
 ## TIN biçimi

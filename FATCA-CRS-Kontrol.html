@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Fwck1g+wUnKK6AmrS4blVexv9JhCjsNC/tmlmgLPH+w='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OSeJ1Lv4EHTnIjRrk8iYC4dkHiOnKw8Kb4SQVfZmexU='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>FATCA / CRS 2.0 &amp; CARF Kontrol (v6.0)</title>
 <style>
@@ -677,7 +677,7 @@
   </div>
 </nav>
 <main>
-  <aside class="banner" id="listBanner" data-i18n="banner">Varsayılan ortak ülke listesi GİB Yayın 485 (120 ülke) yedeğidir. Bölüm 5'ten güncel GİB/OECD listenizi ve aylık IRS FFI CSV dosyanızı çevrimdışı yükleyebilirsiniz.</aside>
+  <aside class="banner" id="listBanner" data-i18n="banner">Varsayılan ortak ülke listesi 03.12.2026 tarihli OECD aktif CRS değişim ilişkileridir (113 ortak: 90 karşılıklı gönderim + 23 tek yönlü). Bölüm 5'ten kurumunuzun güncel GİB/OECD listesini ve aylık IRS FFI CSV dosyasını çevrimdışı yükleyebilirsiniz.</aside>
 
   <div class="workbench" id="singleView">
   <div class="workbench-forms">
@@ -832,7 +832,7 @@
       </div>
       <div class="actions" style="margin-top:10px">
         <button type="button" id="clearRefPacks" data-i18n="btnClearRef">Referans Paketlerini Sıfırla</button>
-        <span class="note" id="refPackStatus">IRS FFI Listesi: Yüklü değil (F13 manuel) · GİB Liste: Yerleşik 2023</span>
+        <span class="note" id="refPackStatus">IRS FFI Listesi: Yüklü değil (F13 manuel) · CRS Liste: Yerleşik OECD 2026-12 (113 aktif CRS ortağı)</span>
       </div>
       <div class="grid" style="margin-top:12px">
         <label class="f">1 EUR → USD (Spot FX)
@@ -943,7 +943,7 @@ var I18N = {
   tr: {
     title: "FATCA / CRS 2.0 & CARF Kontrol (v6.0)",
     lead: "Öz beyan makul mü; değilse hangi belge istenir — %100 çevrimdışı ön kontrol ve CRS XML v3.0 taslağı.",
-    banner: "Varsayılan ortak ülke listesi GİB Yayın 485 (120 ülke) yedeğidir. Bölüm 5'ten güncel GİB/OECD listenizi ve aylık IRS FFI CSV dosyanızı çevrimdışı yükleyebilirsiniz.",
+    banner: "Varsayılan ortak ülke listesi 03.12.2026 tarihli OECD aktif CRS değişim ilişkileridir (113 ortak: 90 karşılıklı gönderim + 23 tek yönlü). Bölüm 5'ten kurumunuzun güncel GİB/OECD listesini ve aylık IRS FFI CSV dosyasını çevrimdışı yükleyebilirsiniz.",
     s1: "Kişi bilgileri", name: "Ad soyad", type: "Hesap türü", ind: "Gerçek kişi", ent: "Tüzel kişi",
     dob: "Doğum tarihi", decl: "Beyan tarihi", cit: "Vatandaşlık", birth: "Doğum ülkesi",
     signed: "Beyan imzalı veya onaylı",
@@ -1014,7 +1014,7 @@ var I18N = {
   en: {
     title: "FATCA / CRS 2.0 & CARF Check (v6.0)",
     lead: "Is the self-certification reasonable, and if not, which document to request — 100% offline pre-check & CRS XML v3.0 draft.",
-    banner: "Default partner list is the GİB Pub. 485 (120 countries) fallback. Load your institution's current GİB/OECD list and monthly IRS FFI CSV offline in Section 5.",
+    banner: "Default partner list reflects OECD active CRS exchange relationships as of 2026-12-03 (113 partners: 90 reciprocal + 23 non-reciprocal). Load your institution's current GİB/OECD list and monthly IRS FFI CSV offline in Section 5.",
     s1: "Person", name: "Full name", type: "Account type", ind: "Individual", ent: "Entity",
     dob: "Date of birth", decl: "Declaration date", cit: "Citizenship", birth: "Country of birth",
     signed: "Declaration is signed or affirmed",
@@ -1715,7 +1715,7 @@ $("printReport").addEventListener("click", function () {
   if (box && !box.querySelector(".print-sig-box")) {
     var sig = document.createElement("div");
     sig.className = "print-sig-box";
-    var st = window.ENGINE && ENGINE.getReferenceStatus ? ENGINE.getReferenceStatus() : { partnersVersion: "Yerleşik 2023 GİB" };
+    var st = window.ENGINE && ENGINE.getReferenceStatus ? ENGINE.getReferenceStatus() : { partnersVersion: "Yerleşik OECD 2026-12 (113 aktif CRS ortağı)" };
     var hd = document.createElement("strong");
     hd.textContent = "FATCA / CRS 2.0 & CARF Ön Kontrol Tutanağı · Tarih: " + todayStr() + " · Referans: " + st.partnersVersion;
     sig.appendChild(hd);
@@ -1737,7 +1737,7 @@ function updateRefPackStatus() {
   if (!window.ENGINE || !ENGINE.getReferenceStatus) return;
   var st = ENGINE.getReferenceStatus();
   var ffiTxt = st.ffiCount > 0 ? ("Yüklü (" + st.ffiCount + " FFI · " + st.ffiSource + ")") : "Yüklü değil (F13 manuel)";
-  if (node) node.textContent = "IRS FFI Listesi: " + ffiTxt + " · GİB Liste: " + st.partnersVersion;
+  if (node) node.textContent = "IRS FFI Listesi: " + ffiTxt + " · CRS Liste: " + st.partnersVersion;
   var banner = $("listBanner");
   if (banner) {
     banner.textContent = st.partnersCustom

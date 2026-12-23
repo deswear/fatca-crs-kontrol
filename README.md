@@ -71,7 +71,7 @@ Sonuç ekranı bulguları önem sırasıyla listeler. Ayrıca şunları gösteri
 5. bölümden kendi dosyalarınızı yükleyebilirsiniz. Dosyalar yalnızca tarayıcı belleğinde okunur.
 
 - **IRS aylık FFI listesi** (`.csv` / `.txt`): GIIN bu listede aranır. Yüklü değilse GIIN yalnızca biçim olarak kontrol edilir.
-- **Güncel GİB / OECD ortak ülke listesi** (`.txt` / `.csv` / `.json`): yerleşik 2023 listesinin yerine geçer.
+- **Güncel GİB / OECD ortak ülke listesi** (`.txt` / `.csv` / `.json`): yerleşik 03.12.2026 OECD listesinin yerine geçer.
 - **Yıl sonu spot kurlar** (EUR, TRY, GBP → USD): dolar dışındaki bakiyeler eşik kontrolü için çevrilir. Kur girilmezse çeviri size kalır.
 
 ## Toplu kontrol ve XML
@@ -104,7 +104,7 @@ node test/run.js
 
 ## Sınır
 
-Araç belgeyi görmez, TIN'in o kişiye ait olduğunu soruşturmaz. Tüzel müşteri için ayrı öz beyan gerekir. Yerleşik ülke listesi 2023 GİB yedeğidir ve yenilenmelidir. XML çıktıları taslaktır. Ayrıntı `docs/kapsam.md` sonundadır.
+Araç belgeyi görmez, TIN'in o kişiye ait olduğunu soruşturmaz. Tüzel müşteri için ayrı öz beyan gerekir. Yerleşik CRS ortak ülke listesi 03.12.2026 tarihli OECD aktif değişim ilişkilerine (113 aktif ortak: 90 karşılıklı gönderim + 23 tek yönlü katılımcı) dayanır; kurumunuzun güncel GİB bildirim listesini Bölüm 5'ten çevrimdışı yükleyebilirsiniz. XML çıktıları taslaktır. Ayrıntı `docs/kapsam.md` sonundadır.
 
 ## Lisans
 

@@ -958,6 +958,25 @@ test("Geçersiz TIN ve yer tutucu kenar durumları", function () {
 
 require("./issue24_boundary.test.js")(test);
 
+test("CRS ortak ülke listesi (OECD 2026-12-03 senkronu)", function () {
+  var json = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "crs-partners.json"), "utf8"));
+  assert.strictEqual(json.meta.as_of, "2026-12-03");
+  assert.strictEqual(json.meta.needs_refresh, false);
+  assert.strictEqual(json.countries.length, 113);
+  assert.strictEqual(json.sending_from_tr.length, 90);
+  assert.strictEqual(json.non_reciprocal_to_tr.length, 23);
+  assert.strictEqual(json.meta.count, 113);
+  assert.strictEqual(json.meta.sending_from_tr_count, 90);
+  assert.strictEqual(json.meta.non_reciprocal_to_tr_count, 23);
+  assert.deepStrictEqual(E.getReportableList().slice().sort(), json.countries.slice().sort());
+  assert.strictEqual(E.getReportableList().indexOf("TR"), -1);
+  assert.strictEqual(idsOf(clean({ mukimlik_ulke_1: "TR" })).indexOf("R09"), -1);
+  assert.strictEqual(idsOf(clean({ mukimlik_ulke_1: "SN", ikamet_adresi_ulke: "SN", posta_adresi_ulke: "SN", tin_1: "12345678" })).indexOf("R09"), -1);
+  assert.strictEqual(idsOf(clean({ mukimlik_ulke_1: "TT", ikamet_adresi_ulke: "TT", posta_adresi_ulke: "TT", tin_1: "12345678" })).indexOf("R09"), -1);
+  assert.ok(idsOf(clean({ mukimlik_ulke_1: "CY", ikamet_adresi_ulke: "CY", posta_adresi_ulke: "CY", tin_1: "12345678" })).indexOf("R09") !== -1);
+  assert.ok(idsOf(clean({ mukimlik_ulke_1: "BS", ikamet_adresi_ulke: "BS", posta_adresi_ulke: "BS", tin_1: "12345678" })).indexOf("R09") !== -1);
+});
+
 if (failed) {
   console.error(failed + " test başarısız");
   process.exit(1);
